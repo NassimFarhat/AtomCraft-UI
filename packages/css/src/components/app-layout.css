@@ -186,8 +186,26 @@
 }
 
 @media (max-width: 767.98px) {
+  .ac-header {
+    flex-wrap: wrap;
+    min-inline-size: 0;
+  }
+
   .ac-header__nav {
     display: none;
+  }
+
+  .ac-header__actions {
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-inline-size: 0;
+  }
+
+  .ac-header__actions > * {
+    flex-wrap: wrap;
+    max-inline-size: 100%;
+    min-inline-size: 0;
   }
 
   .ac-header__menu-button {

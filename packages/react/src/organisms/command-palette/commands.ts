@@ -30,13 +30,18 @@ export type CommandGroup = {
   items: { command: Command; index: number }[];
 };
 
-/** Groups commands while keeping each one's index in the flat list. */
+/** Groups commands by first-seen group while preserving flat-list indexes. */
 export function groupCommands(commands: readonly Command[]): CommandGroup[] {
   const groups: CommandGroup[] = [];
+  const groupsByName = new Map<string | undefined, CommandGroup>();
   commands.forEach((command, index) => {
-    const last = groups[groups.length - 1];
-    if (last && last.name === command.group) last.items.push({ command, index });
-    else groups.push({ name: command.group, items: [{ command, index }] });
+    let group = groupsByName.get(command.group);
+    if (!group) {
+      group = { name: command.group, items: [] };
+      groupsByName.set(command.group, group);
+      groups.push(group);
+    }
+    group.items.push({ command, index });
   });
   return groups;
 }

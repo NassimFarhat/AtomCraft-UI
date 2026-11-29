@@ -96,3 +96,26 @@ export const Default: Story = {
 };
 
 export const Open: Story = { args: { defaultOpen: true } };
+
+export const InterleavedGroups: Story = {
+  args: {
+    defaultOpen: true,
+    commands: [
+      {
+        id: "dashboard",
+        label: "Go to dashboard",
+        group: "Navigation",
+        onSelect: action("dashboard"),
+      },
+      { id: "invoice", label: "New invoice", group: "Create", onSelect: action("invoice") },
+      { id: "profile", label: "Go to profile", group: "Navigation", onSelect: action("profile") },
+      { id: "theme", label: "Change theme", group: "Preferences", onSelect: action("theme") },
+      {
+        id: "settings",
+        label: "Go to settings",
+        group: "Navigation",
+        onSelect: action("settings"),
+      },
+    ],
+  },
+};

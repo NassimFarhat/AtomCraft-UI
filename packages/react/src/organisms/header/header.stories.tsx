@@ -23,7 +23,7 @@ export const ResponsiveNavigation: Story = {
         sticky={false}
         brand={<Text weight="semibold">AtomCraft</Text>}
         actions={
-          <Stack direction="row" gap="2" align="center">
+          <Stack direction="row" gap="2" align="center" wrap>
             <Button variant="outline" tone="neutral" size="sm">
               Documentation
             </Button>

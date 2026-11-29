@@ -25,6 +25,7 @@
 
 /* SegmentedControl: a recessed track holding a raised, sliding-feel active tile. */
 .ac-segmented-control {
+  flex-wrap: wrap;
   max-inline-size: 100%;
   padding: 3px;
   border: var(--ac-border-width-1) solid var(--ac-color-border-subtle);

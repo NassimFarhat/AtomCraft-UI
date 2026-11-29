@@ -29,7 +29,11 @@ type Story = StoryObj<typeof meta>;
 
 export const Pricing: Story = {
   render: () => (
-    <Grid minItemWidth="16rem" gap="4" style={{ maxInlineSize: "56rem" }}>
+    <Grid
+      columns={{ base: 1, md: 3 }}
+      gap="4"
+      style={{ inlineSize: "100%", maxInlineSize: "56rem", minInlineSize: 0 }}
+    >
       {(["Starter", "Pro", "Team"] as const).map((plan) => (
         <Card key={plan} variant={plan === "Pro" ? "elevated" : "outline"}>
           <CardHeader>

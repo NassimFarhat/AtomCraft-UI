@@ -2,6 +2,7 @@ node_modules
 dist
 coverage
 storybook-static
+studio/AtomCraft-Studio/
 pnpm-lock.yaml
 packages/css/src/tokens.css
 packages/tokens/tokens.json

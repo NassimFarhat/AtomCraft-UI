@@ -50,10 +50,33 @@ function PricingPage() {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
   const yearly = billing === "yearly";
   return (
-    <div style={{ backgroundImage: "var(--ac-gradient-brand-glow)" }}>
-      <Container size="xl" style={{ paddingBlock: "var(--ac-layout-section)" }}>
-        <Stack gap="12" align="center">
-          <Stack gap="4" align="center" style={{ textAlign: "center", maxInlineSize: "40rem" }}>
+    <div
+      style={{
+        backgroundImage: "var(--ac-gradient-brand-glow)",
+        inlineSize: "100%",
+        minInlineSize: 0,
+      }}
+    >
+      <Container
+        size="xl"
+        style={{
+          inlineSize: "100%",
+          maxInlineSize: "100%",
+          minInlineSize: 0,
+          paddingBlock: "var(--ac-layout-section)",
+        }}
+      >
+        <Stack
+          gap="12"
+          align="center"
+          style={{ inlineSize: "100%", maxInlineSize: "100%", minInlineSize: 0 }}
+        >
+          <Stack
+            gap="4"
+            align="center"
+            wrap
+            style={{ textAlign: "center", inlineSize: "min(40rem, 100%)", minInlineSize: 0 }}
+          >
             <Badge tone="primary" variant="outline">
               Pricing
             </Badge>
@@ -63,7 +86,7 @@ function PricingPage() {
             <Text size="lg" tone="secondary">
               Start free, then grow into shared themes and priority support.
             </Text>
-            <Stack direction="row" gap="3" align="center">
+            <Stack direction="row" gap="3" align="center" wrap>
               <SegmentedControl
                 label="Billing period"
                 value={billing}
@@ -80,6 +103,7 @@ function PricingPage() {
           </Stack>
 
           <PricingTable
+            style={{ inlineSize: "100%", maxInlineSize: "100%", minInlineSize: 0 }}
             label="Plans"
             actionLabel="Choose plan"
             periodLabel={yearly ? "per year" : "per month"}
@@ -118,7 +142,7 @@ function PricingPage() {
             ]}
           />
 
-          <Stack gap="4" style={{ inlineSize: "min(40rem, 100%)" }}>
+          <Stack gap="4" style={{ inlineSize: "min(40rem, 100%)", minInlineSize: 0 }}>
             <Heading level={2} size="3" style={{ textAlign: "center" }}>
               Frequently asked questions
             </Heading>

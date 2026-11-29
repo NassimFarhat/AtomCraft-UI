@@ -115,7 +115,7 @@ export const AlertDialogStory: Story = {
 
 export const Sheets: Story = {
   render: () => (
-    <Stack direction="row" gap="2">
+    <Stack direction="row" gap="2" wrap>
       {(["start", "end", "bottom"] as const).map((side) => (
         <Dialog key={side}>
           <DialogTrigger>

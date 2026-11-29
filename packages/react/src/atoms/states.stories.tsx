@@ -93,7 +93,11 @@ export const Buttons: Story = {
 
 export const FormControls: Story = {
   render: () => (
-    <Grid minItemWidth="16rem" gap="6" style={{ maxInlineSize: "56rem" }}>
+    <Grid
+      columns={{ base: 1, md: 2, lg: 3 }}
+      gap="6"
+      style={{ inlineSize: "100%", maxInlineSize: "56rem", minInlineSize: 0 }}
+    >
       <Stack gap="2">
         <Label htmlFor="states-default">Default</Label>
         <Input id="states-default" placeholder="name@company.com" />

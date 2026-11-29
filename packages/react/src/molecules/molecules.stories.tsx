@@ -81,7 +81,7 @@ export const NavigationAndFeedback: Story = {
 
 export const FormControls: Story = {
   render: () => (
-    <Stack gap="5" style={{ maxInlineSize: "32rem" }}>
+    <Stack gap="5" style={{ inlineSize: "100%", maxInlineSize: "32rem" }}>
       <InputGroup start="$" end="/month">
         <Input aria-label="Monthly budget" inputMode="decimal" placeholder="0.00" />
       </InputGroup>
@@ -103,7 +103,7 @@ export const FormControls: Story = {
 
 export const DisclosureAndTransientFeedback: Story = {
   render: () => (
-    <Stack gap="5" style={{ maxInlineSize: "42rem" }}>
+    <Stack gap="5" style={{ inlineSize: "100%", maxInlineSize: "42rem" }}>
       <Accordion defaultValue={["access"]} variant="contained">
         <AccordionItem value="access">
           <AccordionTrigger>Who can access a workspace?</AccordionTrigger>
@@ -118,7 +118,7 @@ export const DisclosureAndTransientFeedback: Story = {
           </AccordionContent>
         </AccordionItem>
       </Accordion>
-      <Stack direction="row" gap="3" align="center">
+      <Stack direction="row" gap="3" align="center" wrap>
         <Tooltip content="Copies the project identifier">
           <CopyButton value="project_atomcraft_2026" label="Copy project id" />
         </Tooltip>

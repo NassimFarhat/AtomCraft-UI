@@ -3,6 +3,8 @@
   --_max-lines: none;
 
   overflow: hidden;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border: var(--ac-border-width-1) solid var(--ac-color-border-default);
   border-radius: var(--ac-radius-card);
   background: var(--ac-color-bg-surface-sunken);

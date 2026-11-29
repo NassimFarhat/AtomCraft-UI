@@ -18,7 +18,7 @@ export const TextLines: Story = {
 
 export const Shapes: Story = {
   render: () => (
-    <Stack direction="row" gap="3" align="center">
+    <Stack direction="row" gap="3" align="center" wrap>
       <Skeleton shape="circle" width="3rem" height="3rem" />
       <Skeleton shape="rect" width="8rem" height="4rem" />
       <Skeleton shape="text" width="8rem" />

@@ -44,9 +44,14 @@ const triggers = (
 
 export const Variants: Story = {
   render: () => (
-    <Stack gap="8">
+    <Stack gap="8" style={{ inlineSize: "100%", minInlineSize: 0 }}>
       {(["line", "pills", "segmented"] as const).map((variant) => (
-        <Tabs key={variant} defaultValue="account" variant={variant}>
+        <Tabs
+          key={variant}
+          defaultValue="account"
+          variant={variant}
+          style={{ inlineSize: "100%", minInlineSize: 0 }}
+        >
           <TabsList aria-label={`${variant} tabs`}>{triggers}</TabsList>
           {panels}
         </Tabs>
@@ -57,9 +62,16 @@ export const Variants: Story = {
 
 export const Vertical: Story = {
   render: () => (
-    <Tabs defaultValue="account" orientation="vertical" variant="pills">
-      <TabsList aria-label="Settings sections">{triggers}</TabsList>
-      {panels}
-    </Tabs>
+    <div style={{ inlineSize: "100%", minInlineSize: 0 }}>
+      <Tabs
+        defaultValue="account"
+        orientation="vertical"
+        variant="pills"
+        style={{ inlineSize: "100%", minInlineSize: 0 }}
+      >
+        <TabsList aria-label="Settings sections">{triggers}</TabsList>
+        {panels}
+      </Tabs>
+    </div>
   ),
 };

@@ -40,7 +40,7 @@ export const VariantsByTone: Story = {
 
 export const WithDotAndIcon: Story = {
   render: () => (
-    <Stack direction="row" gap="2" align="center">
+    <Stack direction="row" gap="2" align="center" wrap>
       <Badge dot tone="success">
         Operational
       </Badge>

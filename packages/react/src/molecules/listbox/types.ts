@@ -18,14 +18,19 @@ export type OptionGroup = {
   items: { option: ListOption; index: number }[];
 };
 
-/** Groups options while keeping each one's position in the flat list. */
+/** Groups options by first-seen group while preserving flat-list indexes. */
 export function groupOptions(options: readonly ListOption[]): OptionGroup[] {
   const groups: OptionGroup[] = [];
+  const groupsByName = new Map<string | undefined, OptionGroup>();
   options.forEach((option, index) => {
     const name = option.group;
-    const last = groups[groups.length - 1];
-    if (last && last.name === name) last.items.push({ option, index });
-    else groups.push({ name, items: [{ option, index }] });
+    let group = groupsByName.get(name);
+    if (!group) {
+      group = { name, items: [] };
+      groupsByName.set(name, group);
+      groups.push(group);
+    }
+    group.items.push({ option, index });
   });
   return groups;
 }

@@ -44,7 +44,7 @@ export const VariantsByTone: Story = {
 
 export const Sizes: Story = {
   render: (args) => (
-    <Stack direction="row" gap="3" align="center">
+    <Stack direction="row" gap="3" align="center" wrap>
       {(["xs", "sm", "md", "lg"] as const).map((size) => (
         <Button key={size} {...args} size={size}>
           Size {size}
@@ -87,7 +87,7 @@ export const IconButtons: Story = {
 
 export const States: Story = {
   render: (args) => (
-    <Stack direction="row" gap="3" align="center">
+    <Stack direction="row" gap="3" align="center" wrap>
       <Button {...args}>Default</Button>
       <Button {...args} loading>
         Saving

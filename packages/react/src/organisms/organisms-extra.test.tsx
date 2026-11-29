@@ -69,6 +69,27 @@ describe("CommandPalette", () => {
     expect(screen.getAllByRole("option")).toHaveLength(1);
   });
 
+  it("keeps interleaved commands in one group while filtering", async () => {
+    const groupedCommands: Command[] = [
+      { id: "first", label: "Open first route", group: "Navigation", onSelect: vi.fn() },
+      { id: "create", label: "Create a project", group: "Create", onSelect: vi.fn() },
+      { id: "second", label: "Open second route", group: "Navigation", onSelect: vi.fn() },
+    ];
+    render(<CommandPalette commands={groupedCommands} defaultOpen />);
+
+    const search = screen.getByRole("combobox");
+    await userEvent.type(search, "second");
+    expect(screen.getAllByRole("option")).toHaveLength(1);
+    expect(screen.getByRole("option", { name: "Open second route" })).toBeInTheDocument();
+
+    await userEvent.clear(search);
+    expect(screen.getAllByRole("option")).toHaveLength(3);
+    expect(screen.getAllByRole("group", { name: "Navigation" })).toHaveLength(1);
+    expect(
+      within(screen.getByRole("group", { name: "Navigation" })).getAllByRole("option"),
+    ).toHaveLength(2);
+  });
+
   it("runs the active command with Enter and closes", async () => {
     const run = vi.fn();
     render(<CommandPalette commands={commands(run)} defaultOpen />);

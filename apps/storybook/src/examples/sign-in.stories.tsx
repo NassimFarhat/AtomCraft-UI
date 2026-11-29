@@ -40,7 +40,7 @@ function SignInForm() {
   };
 
   return (
-    <Card variant="elevated" style={{ inlineSize: "min(26rem, 92vw)" }}>
+    <Card variant="elevated" style={{ inlineSize: "min(26rem, 100%)", minInlineSize: 0 }}>
       <CardHeader>
         <CardTitle>Welcome back</CardTitle>
         <CardDescription>Sign in to your AtomCraft workspace.</CardDescription>
@@ -68,7 +68,7 @@ function SignInForm() {
             <Field label="Password" required>
               <PasswordInput />
             </Field>
-            <Stack direction="row" justify="between" align="center">
+            <Stack direction="row" justify="between" align="center" wrap>
               <Field label="Remember me" layout="inline">
                 <Checkbox />
               </Field>

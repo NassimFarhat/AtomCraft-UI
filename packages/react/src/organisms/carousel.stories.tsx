@@ -16,3 +16,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 export const Slides: Story = {};
 export const Looping: Story = { args: { loop: true } };
+export const NarrowControls: Story = {
+  render: () => (
+    <div style={{ inlineSize: "min(100%, 20rem)" }}>
+      <Carousel
+        label="Templates"
+        items={["Welcome back", "Analytics dashboard"]}
+        previousLabel="Previous template"
+        nextLabel="Next template"
+        slideLabel={(index, total) => `Template ${index} of ${total}`}
+      />
+    </div>
+  ),
+};
